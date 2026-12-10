@@ -1,0 +1,13 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "velvet-and-bitters",
+  "compatibility_date": "2026-12-10",
+  "pages_build_output_dir": "out",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "velvet-bitters-db",
+      "database_id": "260d43de-ad29-42fc-b098-c2dcb4f3c859"
+    }
+  ]
+}
