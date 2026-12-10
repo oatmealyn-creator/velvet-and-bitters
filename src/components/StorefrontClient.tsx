@@ -47,20 +47,23 @@ export function StorefrontClient({
     cocktails.filter((c) => c.featured).slice(0, 3).map((c) => c.name)
   );
 
-  const handleAgeVerified = useCallback((state: AgeVerificationState) => {
-    setAgeState(state);
-    if (state.zeroProofOnly) {
-      setSelectedCocktails(
-        cocktails
-          .filter((c) => c.spirit === "Zero-Proof")
-          .map((c) => c.name)
-      );
-    }
-  }, [cocktails]);
+  const handleAgeVerified = useCallback(
+    (state: AgeVerificationState) => {
+      setAgeState(state);
+      if (state.zeroProofOnly) {
+        setSelectedCocktails(
+          cocktails
+            .filter((c) => c.spirit === "Zero-Proof")
+            .map((c) => c.name)
+        );
+      }
+    },
+    [cocktails]
+  );
 
   const handleReopenAgeGate = () => {
     try {
-      window.localStorage.removeItem("vb_age_gate_v1");
+      window.localStorage.removeItem("vb_age_gate_v2");
     } catch {
       // Ignore storage error
     }
@@ -102,7 +105,7 @@ export function StorefrontClient({
           brandName={settings.brand_name}
           announcement={settings.hero_announcement}
           whatsappNumber={settings.whatsapp_number}
-          menuCount={cocktails.length}
+          cocktails={cocktails}
         />
 
         <CocktailMenuSection
@@ -153,16 +156,14 @@ export function StorefrontClient({
         onClose={() => setLegalModal(null)}
       />
 
-      {/* Floating WhatsApp Concierge Pill */}
       <motion.a
         href={floatingWaUrl}
         target="_blank"
         rel="noopener noreferrer"
-        initial={{ opacity: 0, y: 20 }}
+        initial={{ opacity: 0, y: 16 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.9 }}
-        whileHover={{ y: -2 }}
-        className="fixed bottom-5 right-5 z-30 rounded-full bg-accent text-accent-ink px-4 py-3 shadow-[var(--shadow-card)] flex items-center gap-2 text-xs font-semibold hover:bg-accent-2 transition-colors"
+        transition={{ delay: 0.7, duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        className="fixed bottom-5 right-5 z-30 rounded-lg bg-accent text-accent-ink px-4 py-3 shadow-[var(--shadow-elevated)] flex items-center gap-2 text-xs font-semibold hover:bg-accent-2 transition-colors"
         aria-label="Chat on WhatsApp"
       >
         <MessageCircle className="w-4 h-4" />

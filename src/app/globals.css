@@ -1,34 +1,33 @@
-/* Hallmark · v2.0.0 · theme: spore (head-torch) · genre: atmospheric · signature: live-quote-whatsapp-sync */
-/* critique: warm espresso-ground canvas with aged amber ochre signal, parchment Young Serif display, and GPU-only liquid motion */
-
 @import "tailwindcss";
 
 :root {
-  --color-paper: oklch(12% 0.008 60);
-  --color-paper-2: oklch(17% 0.012 58);
-  --color-paper-3: oklch(22% 0.016 55);
-  --color-ink: oklch(93% 0.024 85);
-  --color-ink-2: oklch(84% 0.022 78);
-  --color-muted: oklch(67% 0.02 70);
-  --color-rule: oklch(30% 0.016 60);
-  --color-accent: oklch(75% 0.13 78);
-  --color-accent-2: oklch(83% 0.11 78);
-  --color-accent-ink: oklch(14% 0.012 60);
-  --color-crimson: oklch(60% 0.17 24);
-  --color-sage: oklch(70% 0.11 145);
-  --color-focus: oklch(83% 0.11 78);
+  --color-paper: #faf7f2;
+  --color-paper-2: #ffffff;
+  --color-paper-3: #f2ece2;
+  --color-emerald: #16362c;
+  --color-emerald-ink: #f7f4ee;
+  --color-ink: #151b18;
+  --color-ink-2: #434d47;
+  --color-muted: #6c736d;
+  --color-rule: #e4dbd0;
+  --color-accent: #d64526;
+  --color-accent-2: #b9361a;
+  --color-accent-ink: #ffffff;
+  --color-crimson: #b91c1c;
+  --color-sage: #1f6f54;
+  --color-focus: #d64526;
 
-  --radius-card: 14px;
-  --radius-pill: 999px;
-  --shadow-card: 0 20px 48px oklch(6% 0.008 60 / 0.55);
-  --tracking-display: -0.014em;
-  --grain: 0.12;
+  --radius-card: 12px;
+  --radius-control: 8px;
+  --shadow-elevated: 0 18px 42px -12px rgba(21, 27, 24, 0.14);
 }
 
 @theme inline {
   --color-paper: var(--color-paper);
   --color-paper-2: var(--color-paper-2);
   --color-paper-3: var(--color-paper-3);
+  --color-emerald: var(--color-emerald);
+  --color-emerald-ink: var(--color-emerald-ink);
   --color-ink: var(--color-ink);
   --color-ink-2: var(--color-ink-2);
   --color-muted: var(--color-muted);
@@ -38,15 +37,15 @@
   --color-accent-ink: var(--color-accent-ink);
   --color-crimson: var(--color-crimson);
   --color-sage: var(--color-sage);
-  --font-display: var(--font-young-serif), Georgia, serif;
-  --font-sans: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
 }
 
 html,
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-instrument-sans), ui-sans-serif, system-ui, sans-serif;
+  font-family: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
@@ -55,9 +54,9 @@ h1,
 h2,
 h3,
 .font-display {
-  font-family: var(--font-young-serif), Georgia, serif;
-  font-weight: 400;
-  letter-spacing: var(--tracking-display);
+  font-family: var(--font-fraunces), Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   overflow-wrap: break-word;
   min-width: 0;
   text-wrap: balance;
@@ -68,12 +67,6 @@ h3,
   color: var(--color-accent-ink);
 }
 
-button:active,
-a:active {
-  transform: translateY(1px);
-}
-
-/* Instant keyboard focus ring */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -83,21 +76,28 @@ textarea:focus-visible {
   outline-offset: 2px;
 }
 
-/* Subtle warm cellar grain overlay for feature wells */
-.grained {
-  position: relative;
-  isolation: isolate;
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
 }
 
-.grained::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  opacity: var(--grain);
-  mix-blend-mode: screen;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.65 0 0 0 0 0.56 0 0 0 0 0.42 0 0 0 0.35 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+/* Smooth GPU ingredient marquee */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.marquee-wrap:hover .animate-marquee {
+  animation-play-state: paused;
 }
 
 /* Custom subtle scrollbars */
@@ -112,17 +112,19 @@ textarea:focus-visible {
 
 ::-webkit-scrollbar-thumb {
   background: var(--color-rule);
-  border-radius: 999px;
+  border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-muted);
 }
 
-/* Reduced motion accessibility fallback */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee {
+    animation: none;
   }
   *,
   *::before,

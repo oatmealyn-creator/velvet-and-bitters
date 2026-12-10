@@ -27,7 +27,7 @@ export function Footer({
   )}`;
 
   return (
-    <footer className="border-t border-rule bg-paper-2 py-12 px-4 sm:px-6">
+    <footer className="border-t border-rule bg-paper-3 py-12 px-4 sm:px-6">
       <div className="mx-auto max-w-7xl space-y-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
           <div className="flex items-center gap-3">
@@ -40,12 +40,12 @@ export function Footer({
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-4 text-xs text-ink-2">
+          <div className="flex flex-wrap items-center gap-3 text-xs font-medium text-ink">
             <a
               href={waHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full border border-rule bg-paper px-4 py-2 hover:border-accent hover:text-accent transition-colors flex items-center gap-1.5"
+              className="rounded-lg border border-rule bg-paper-2 px-4 py-2.5 hover:border-accent hover:text-accent transition-colors flex items-center gap-1.5"
             >
               <MessageCircle className="w-3.5 h-3.5 text-accent" />
               WhatsApp {displayPhone}
@@ -53,30 +53,30 @@ export function Footer({
             <button
               type="button"
               onClick={onReopenAgeGate}
-              className="cursor-pointer rounded-full border border-rule bg-paper px-4 py-2 hover:border-accent hover:text-accent transition-colors flex items-center gap-1.5"
+              className="cursor-pointer rounded-lg border border-rule bg-paper-2 px-4 py-2.5 hover:border-accent hover:text-accent transition-colors flex items-center gap-1.5"
             >
-              <ShieldCheck className="w-3.5 h-3.5 text-accent" />
-              Age Verification
+              <ShieldCheck className="w-3.5 h-3.5 text-sage" />
+              Age Mode
             </button>
             <Link
               href="/admin"
               prefetch={false}
-              className="rounded-full border border-rule bg-paper px-4 py-2 text-muted hover:border-accent hover:text-ink transition-colors"
+              className="rounded-lg border border-rule bg-paper-2 px-4 py-2.5 text-ink-2 hover:border-accent hover:text-ink transition-colors"
             >
-              Admin Concierge Panel
+              Admin Panel
             </Link>
           </div>
         </div>
 
         <div className="border-t border-rule pt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-muted">
           <p className="max-w-2xl leading-relaxed">
-            Statutory Notice: Services strictly follow State Legal Drinking Age
-            laws (18 / 21 / 23 / 25 yrs) and local excise permits. We do not
-            sell or deliver bottled alcohol online. Consume responsibly · Do
-            not drink and drive.
+            Statutory Notice: Services follow State Legal Drinking Age laws (18
+            / 21 / 23 / 25 yrs) and local excise permits. We do not sell or
+            deliver bottled alcohol online. Consume responsibly; do not drink
+            and drive.
           </p>
 
-          <div className="flex flex-wrap items-center gap-4 shrink-0">
+          <div className="flex flex-wrap items-center gap-4 shrink-0 font-medium">
             <button
               type="button"
               onClick={() => onOpenLegalModal("privacy")}

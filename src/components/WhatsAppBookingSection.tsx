@@ -177,23 +177,17 @@ export function WhatsAppBookingSection({
   };
 
   return (
-    <section
-      id="booking"
-      className="py-16 sm:py-24 px-4 sm:px-6 border-t border-rule"
-    >
+    <section id="booking" className="py-16 sm:py-24 px-4 sm:px-6 bg-paper">
       <div className="mx-auto max-w-7xl">
         <div className="max-w-2xl">
-          <p className="text-xs text-accent font-medium mb-2">
-            Instant Quote &amp; WhatsApp Concierge
-          </p>
           <h2 className="font-display text-3xl sm:text-5xl text-ink">
-            Reserve your bar on WhatsApp.
+            Reserve your bar on WhatsApp
           </h2>
           <p className="mt-3 text-sm sm:text-base text-ink-2 leading-relaxed">
             Configure your guest count, signature drinks, and bar upgrades. Your
-            inquiry saves to our bar calendar and opens a pre-filled WhatsApp
-            chat with{" "}
-            <span className="text-accent font-medium">{displayPhone}</span>.
+            inquiry saves straight to our concierge calendar and opens a
+            pre-filled WhatsApp chat with{" "}
+            <span className="text-accent font-semibold">{displayPhone}</span>.
           </p>
         </div>
 
@@ -202,12 +196,12 @@ export function WhatsAppBookingSection({
           className="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
         >
           {/* Left 7 cols: Configuration Inputs */}
-          <div className="lg:col-span-7 space-y-6 rounded-[18px] border border-rule bg-paper-2 p-6 sm:p-8">
+          <div className="lg:col-span-7 space-y-6 rounded-xl border border-rule bg-paper-2 p-6 sm:p-8">
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label
                   htmlFor="event-type"
-                  className="block text-xs font-medium text-muted mb-1.5"
+                  className="block text-xs font-semibold text-ink-2 mb-1.5"
                 >
                   Occasion Type *
                 </label>
@@ -228,25 +222,23 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="event-date"
-                  className="block text-xs font-medium text-muted mb-1.5"
+                  className="block text-xs font-semibold text-ink-2 mb-1.5"
                 >
                   Event Date *
                 </label>
-                <div className="relative">
-                  <input
-                    id="event-date"
-                    type="date"
-                    required
-                    min={new Date().toISOString().split("T")[0]}
-                    value={eventDate}
-                    onChange={(e) => setEventDate(e.target.value)}
-                    className="w-full rounded-lg bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink focus:border-accent"
-                  />
-                </div>
+                <input
+                  id="event-date"
+                  type="date"
+                  required
+                  min={new Date().toISOString().split("T")[0]}
+                  value={eventDate}
+                  onChange={(e) => setEventDate(e.target.value)}
+                  className="w-full rounded-lg bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink focus:border-accent"
+                />
                 {dateConflict && (
                   <p className="mt-1.5 text-xs text-crimson flex items-center gap-1">
                     <AlertCircle className="w-3.5 h-3.5 shrink-0" />
-                    Booked / Unavailable: {dateConflict.reason}
+                    Unavailable: {dateConflict.reason}
                   </p>
                 )}
               </div>
@@ -257,12 +249,12 @@ export function WhatsAppBookingSection({
               <div className="flex items-center justify-between gap-4 mb-2">
                 <label
                   htmlFor="guest-range"
-                  className="text-xs font-medium text-muted flex items-center gap-1.5"
+                  className="text-xs font-semibold text-ink-2 flex items-center gap-1.5"
                 >
                   <Users className="w-3.5 h-3.5 text-accent" />
                   Estimated Guest Count
                 </label>
-                <span className="font-display text-2xl text-accent">
+                <span className="font-display text-2xl text-accent tabular-nums">
                   {guestCount} guests
                 </span>
               </div>
@@ -277,7 +269,7 @@ export function WhatsAppBookingSection({
                 className="w-full accent-accent cursor-pointer"
               />
               {activePackage && guestCount < activePackage.min_guests && (
-                <p className="mt-1.5 text-[11px] text-muted">
+                <p className="mt-1.5 text-xs text-muted">
                   Minimum billing for {activePackage.name} is{" "}
                   {activePackage.min_guests} guests.
                 </p>
@@ -286,7 +278,7 @@ export function WhatsAppBookingSection({
 
             {/* Package Selection */}
             <div>
-              <span className="block text-xs font-medium text-muted mb-2">
+              <span className="block text-xs font-semibold text-ink-2 mb-2">
                 Bar Tier
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -297,16 +289,16 @@ export function WhatsAppBookingSection({
                       key={pkg.id}
                       type="button"
                       onClick={() => onSelectPackage(pkg.id)}
-                      className={`cursor-pointer rounded-xl border p-3.5 text-left transition-colors ${
+                      className={`cursor-pointer rounded-lg border p-3.5 text-left transition-colors ${
                         active
-                          ? "border-accent bg-paper-3"
-                          : "border-rule bg-paper hover:border-ink-2/40"
+                          ? "border-accent bg-accent/10"
+                          : "border-rule bg-paper hover:border-ink-2"
                       }`}
                     >
                       <p className="font-display text-base text-ink">
                         {pkg.name}
                       </p>
-                      <p className="text-xs text-accent mt-0.5">
+                      <p className="text-xs font-semibold text-accent mt-0.5 tabular-nums">
                         {formatCurrencyINR(pkg.per_guest_price)} / guest
                       </p>
                     </button>
@@ -318,12 +310,12 @@ export function WhatsAppBookingSection({
             {/* Cocktail Multi-Select */}
             <div>
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-medium text-muted">
+                <span className="text-xs font-semibold text-ink-2">
                   Cocktail Menu Picks ({selectedCocktails.length} selected)
                 </span>
                 <a
                   href="#menu"
-                  className="text-xs text-accent hover:underline underline-offset-4"
+                  className="text-xs font-semibold text-accent hover:underline underline-offset-4"
                 >
                   View tasting notes
                 </a>
@@ -336,10 +328,10 @@ export function WhatsAppBookingSection({
                       key={drink.id}
                       type="button"
                       onClick={() => onToggleCocktail(drink.name)}
-                      className={`cursor-pointer rounded-full px-3.5 py-1.5 text-xs transition-colors border ${
+                      className={`cursor-pointer rounded-lg px-3.5 py-2 text-xs font-medium transition-colors border ${
                         chosen
-                          ? "bg-accent text-accent-ink border-accent font-semibold"
-                          : "bg-paper border-rule text-ink-2 hover:border-accent"
+                          ? "bg-emerald text-emerald-ink border-emerald"
+                          : "bg-paper border-rule text-ink-2 hover:border-ink"
                       }`}
                     >
                       {drink.name}
@@ -351,7 +343,7 @@ export function WhatsAppBookingSection({
 
             {/* Add-ons */}
             <div>
-              <span className="block text-xs font-medium text-muted mb-2">
+              <span className="block text-xs font-semibold text-ink-2 mb-2">
                 Theatrical Add-Ons
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -360,10 +352,10 @@ export function WhatsAppBookingSection({
                   return (
                     <label
                       key={addon.id}
-                      className={`cursor-pointer rounded-xl border p-3 flex items-start gap-2.5 transition-colors ${
+                      className={`cursor-pointer rounded-lg border p-3 flex items-start gap-2.5 transition-colors ${
                         checked
-                          ? "border-accent bg-paper-3"
-                          : "border-rule bg-paper hover:border-ink-2/40"
+                          ? "border-accent bg-accent/5"
+                          : "border-rule bg-paper hover:border-ink-2"
                       }`}
                     >
                       <input
@@ -374,14 +366,14 @@ export function WhatsAppBookingSection({
                       />
                       <div className="min-w-0">
                         <div className="flex items-center justify-between gap-2">
-                          <span className="text-xs font-medium text-ink">
+                          <span className="text-xs font-semibold text-ink">
                             {addon.name}
                           </span>
-                          <span className="text-xs text-accent shrink-0">
+                          <span className="text-xs font-semibold text-accent shrink-0 tabular-nums">
                             +{formatCurrencyINR(addon.price)}
                           </span>
                         </div>
-                        <p className="text-[11px] text-muted mt-0.5">
+                        <p className="text-xs text-muted mt-0.5">
                           {addon.description}
                         </p>
                       </div>
@@ -396,7 +388,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="host-name"
-                  className="block text-xs font-medium text-muted mb-1.5"
+                  className="block text-xs font-semibold text-ink-2 mb-1.5"
                 >
                   Your Full Name *
                 </label>
@@ -404,7 +396,7 @@ export function WhatsAppBookingSection({
                   id="host-name"
                   type="text"
                   required
-                  placeholder="e.g. Rohan Nair"
+                  placeholder="Rohan Nair"
                   value={customerName}
                   onChange={(e) => setCustomerName(e.target.value)}
                   className="w-full rounded-lg bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent"
@@ -414,7 +406,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="host-phone"
-                  className="block text-xs font-medium text-muted mb-1.5"
+                  className="block text-xs font-semibold text-ink-2 mb-1.5"
                 >
                   WhatsApp / Mobile Number *
                 </label>
@@ -432,7 +424,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="host-city"
-                  className="block text-xs font-medium text-muted mb-1.5"
+                  className="block text-xs font-semibold text-ink-2 mb-1.5"
                 >
                   City &amp; Venue Name *
                 </label>
@@ -440,7 +432,7 @@ export function WhatsAppBookingSection({
                   id="host-city"
                   type="text"
                   required
-                  placeholder="e.g. Kochi · Waterfront Courtyard"
+                  placeholder="Kochi, Waterfront Courtyard"
                   value={cityVenue}
                   onChange={(e) => setCityVenue(e.target.value)}
                   className="w-full rounded-lg bg-paper border border-rule px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 focus:border-accent"
@@ -450,7 +442,7 @@ export function WhatsAppBookingSection({
               <div>
                 <label
                   htmlFor="host-email"
-                  className="block text-xs font-medium text-muted mb-1.5"
+                  className="block text-xs font-semibold text-ink-2 mb-1.5"
                 >
                   Email (Optional)
                 </label>
@@ -468,7 +460,7 @@ export function WhatsAppBookingSection({
             <div>
               <label
                 htmlFor="event-notes"
-                className="block text-xs font-medium text-muted mb-1.5"
+                className="block text-xs font-semibold text-ink-2 mb-1.5"
               >
                 Theme, Spirit Preferences or Timing Notes
               </label>
@@ -495,7 +487,7 @@ export function WhatsAppBookingSection({
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal("privacy")}
-                  className="cursor-pointer text-accent underline underline-offset-4"
+                  className="cursor-pointer text-accent font-medium underline underline-offset-4"
                 >
                   DPDPA Privacy Notice
                 </button>{" "}
@@ -503,7 +495,7 @@ export function WhatsAppBookingSection({
                 <button
                   type="button"
                   onClick={() => onOpenLegalModal("terms")}
-                  className="cursor-pointer text-accent underline underline-offset-4"
+                  className="cursor-pointer text-accent font-medium underline underline-offset-4"
                 >
                   Excise Catering Terms
                 </button>
@@ -512,16 +504,16 @@ export function WhatsAppBookingSection({
             </label>
           </div>
 
-          {/* Right 5 cols: Sticky Estimate & WhatsApp Action */}
-          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-5">
-            <div className="rounded-[18px] border border-accent/50 bg-paper-3 grained p-6 sm:p-8 shadow-[var(--shadow-card)]">
-              <div className="flex items-center justify-between gap-2 pb-4 border-b border-rule">
-                <span className="text-xs text-accent font-medium flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5" />
+          {/* Right 5 cols: Sticky Estimate Card */}
+          <div className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
+            <div className="rounded-xl bg-emerald text-emerald-ink p-6 sm:p-8 shadow-[var(--shadow-elevated)]">
+              <div className="flex items-center justify-between gap-2 pb-4 border-b border-emerald-ink/15">
+                <span className="text-xs font-semibold text-emerald-ink/85 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-accent" />
                   Live Bar Estimate
                 </span>
                 {eventDate && (
-                  <span className="text-xs text-ink-2 flex items-center gap-1">
+                  <span className="text-xs text-emerald-ink/90 flex items-center gap-1 tabular-nums">
                     <Calendar className="w-3.5 h-3.5 text-accent" />
                     {eventDate}
                   </span>
@@ -529,33 +521,36 @@ export function WhatsAppBookingSection({
               </div>
 
               <div className="mt-5">
-                <p className="text-xs text-muted">Estimated Total (Excl. Spirits)</p>
+                <p className="text-xs text-emerald-ink/75">
+                  Estimated Total (Excl. Spirits)
+                </p>
                 <motion.p
                   key={estimatedTotal}
-                  initial={{ opacity: 0.6, y: 4 }}
+                  initial={{ opacity: 0.65, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="font-display text-4xl sm:text-5xl text-accent mt-1"
+                  transition={{ duration: 0.2 }}
+                  className="font-display text-4xl sm:text-5xl text-emerald-ink mt-1 tabular-nums"
                 >
                   {formatCurrencyINR(estimatedTotal)}
                 </motion.p>
               </div>
 
               {activePackage && (
-                <dl className="mt-6 space-y-2.5 text-xs border-t border-rule pt-4">
+                <dl className="mt-6 space-y-2.5 text-xs border-t border-emerald-ink/15 pt-4">
                   <div className="flex justify-between">
-                    <dt className="text-muted">
+                    <dt className="text-emerald-ink/75">
                       {activePackage.name} (Base Counter &amp; Crew)
                     </dt>
-                    <dd className="text-ink font-medium">
+                    <dd className="font-semibold tabular-nums">
                       {formatCurrencyINR(activePackage.base_price)}
                     </dd>
                   </div>
                   <div className="flex justify-between">
-                    <dt className="text-muted">
-                      Mixology Service ({billableGuests} guests ×{" "}
+                    <dt className="text-emerald-ink/75">
+                      Mixology Service ({billableGuests} ×{" "}
                       {formatCurrencyINR(activePackage.per_guest_price)})
                     </dt>
-                    <dd className="text-ink font-medium">
+                    <dd className="font-semibold tabular-nums">
                       {formatCurrencyINR(
                         billableGuests * activePackage.per_guest_price
                       )}
@@ -563,17 +558,17 @@ export function WhatsAppBookingSection({
                   </div>
                   {addonsCost > 0 && (
                     <div className="flex justify-between">
-                      <dt className="text-muted">
+                      <dt className="text-emerald-ink/75">
                         Selected Add-ons ({selectedAddons.length})
                       </dt>
-                      <dd className="text-ink font-medium">
+                      <dd className="font-semibold tabular-nums">
                         {formatCurrencyINR(addonsCost)}
                       </dd>
                     </div>
                   )}
-                  <div className="flex justify-between pt-2 border-t border-rule/70">
-                    <dt className="text-muted">Selected Menu</dt>
-                    <dd className="text-ink-2 text-right max-w-[55%]">
+                  <div className="flex justify-between pt-2 border-t border-emerald-ink/15">
+                    <dt className="text-emerald-ink/75">Selected Menu</dt>
+                    <dd className="text-emerald-ink text-right max-w-[55%]">
                       {selectedCocktails.length > 0
                         ? selectedCocktails.join(", ")
                         : "Bartender's Choice"}
@@ -585,9 +580,9 @@ export function WhatsAppBookingSection({
               {errorMsg && (
                 <div
                   role="alert"
-                  className="mt-4 rounded-xl border border-crimson/50 bg-crimson/10 p-3 text-xs text-ink flex items-start gap-2"
+                  className="mt-4 rounded-lg bg-crimson/20 border border-crimson/50 p-3 text-xs text-emerald-ink flex items-start gap-2"
                 >
-                  <AlertCircle className="w-4 h-4 text-crimson shrink-0 mt-0.5" />
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                   <span>{errorMsg}</span>
                 </div>
               )}
@@ -595,7 +590,7 @@ export function WhatsAppBookingSection({
               <button
                 type="submit"
                 disabled={submitting || Boolean(dateConflict)}
-                className="mt-6 w-full cursor-pointer rounded-full bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink hover:bg-accent-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
+                className="mt-6 w-full cursor-pointer rounded-lg bg-accent px-6 py-3.5 text-sm font-semibold text-accent-ink hover:bg-accent-2 disabled:opacity-50 disabled:cursor-not-allowed transition-colors flex items-center justify-center gap-2"
               >
                 <MessageCircle className="w-4 h-4" />
                 {submitting
@@ -603,7 +598,7 @@ export function WhatsAppBookingSection({
                   : "Save Inquiry & Book on WhatsApp"}
               </button>
 
-              <p className="mt-3 text-center text-[11px] text-muted">
+              <p className="mt-3 text-center text-xs text-emerald-ink/70">
                 Sends formatted inquiry to {displayPhone} and logs it in our
                 concierge queue.
               </p>
@@ -614,13 +609,13 @@ export function WhatsAppBookingSection({
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
-                    className="mt-5 rounded-xl border border-sage/60 bg-paper p-4 space-y-3"
+                    className="mt-5 rounded-lg bg-paper-2 text-ink p-4 space-y-3"
                   >
                     <div className="flex items-start gap-2.5">
                       <CheckCircle2 className="w-5 h-5 text-sage shrink-0 mt-0.5" />
                       <div>
-                        <p className="text-sm font-semibold text-ink">
-                          Inquiry Logged · Ref {submittedResult.bookingId}
+                        <p className="text-sm font-semibold">
+                          Inquiry Logged ({submittedResult.bookingId})
                         </p>
                         <p className="text-xs text-ink-2 mt-0.5">
                           If WhatsApp did not open automatically, click below to
@@ -632,7 +627,7 @@ export function WhatsAppBookingSection({
                       href={submittedResult.whatsappUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full rounded-full border border-accent bg-accent/15 px-4 py-2.5 text-xs font-semibold text-accent hover:bg-accent hover:text-accent-ink transition-colors flex items-center justify-center gap-1.5"
+                      className="w-full rounded-lg bg-accent px-4 py-2.5 text-xs font-semibold text-accent-ink hover:bg-accent-2 transition-colors flex items-center justify-center gap-1.5"
                     >
                       Open WhatsApp Summary
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -642,8 +637,8 @@ export function WhatsAppBookingSection({
               </AnimatePresence>
             </div>
 
-            <div className="rounded-xl border border-rule bg-paper-2 p-4 text-xs text-muted leading-relaxed">
-              <strong className="text-ink-2">Excise &amp; Permit Note:</strong>{" "}
+            <div className="rounded-xl border border-rule bg-paper-2 p-4 text-xs text-ink-2 leading-relaxed">
+              <strong className="text-ink">Excise &amp; Permit Note:</strong>{" "}
               Quote covers mobile bar hardware, mixologists, crystal glassware,
               craft syrups, fresh juices, and ice. Hosts provide licensed spirits
               and applicable one-day state event permits.

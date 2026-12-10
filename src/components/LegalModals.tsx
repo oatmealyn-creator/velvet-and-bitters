@@ -28,17 +28,17 @@ export function LegalModals({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={onClose}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-paper/85 backdrop-blur-md px-4 py-6"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 backdrop-blur-sm px-4 py-6"
           role="dialog"
           aria-modal="true"
         >
           <motion.div
-            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            initial={{ opacity: 0, y: 14, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 12, scale: 0.98 }}
-            transition={{ duration: 0.28 }}
+            exit={{ opacity: 0, y: 10, scale: 0.98 }}
+            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl rounded-[16px] bg-paper-2 border border-rule p-6 sm:p-8 shadow-[var(--shadow-card)] max-h-[85vh] overflow-y-auto"
+            className="w-full max-w-xl rounded-xl bg-paper-2 border border-rule p-6 sm:p-8 shadow-[var(--shadow-elevated)] max-h-[85vh] overflow-y-auto"
           >
             <div className="flex items-start justify-between gap-4 border-b border-rule pb-4">
               <div className="flex items-center gap-2.5 text-accent">
@@ -54,7 +54,7 @@ export function LegalModals({
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer rounded-full p-1.5 text-muted hover:bg-paper-3 hover:text-ink transition-colors"
+                className="cursor-pointer rounded-lg p-1.5 text-muted hover:bg-paper-3 hover:text-ink transition-colors"
                 aria-label="Close modal"
               >
                 <X className="w-5 h-5" />
@@ -83,8 +83,10 @@ export function LegalModals({
                   <p>
                     To request correction or erasure of your inquiry record,
                     message us on WhatsApp at{" "}
-                    <span className="text-accent">{displayPhone}</span> with
-                    your booking reference.
+                    <span className="text-accent font-medium">
+                      {displayPhone}
+                    </span>{" "}
+                    with your booking reference.
                   </p>
                 </>
               )}
@@ -106,8 +108,7 @@ export function LegalModals({
                     </strong>{" "}
                     Event hosts are responsible for procuring licensed spirits
                     from authorised state vends and obtaining any required
-                    one-day State Excise party/liquor permits (FL-4 / P-13 /
-                    local equivalent) prior to service.
+                    one-day State Excise party permits prior to service.
                   </p>
                   <p>
                     Services are unavailable in prohibited dry jurisdictions
@@ -127,8 +128,7 @@ export function LegalModals({
                   </p>
                   <p>
                     We reserve the right to pause or refuse alcohol service to
-                    intoxicated guests and actively encourage designated
-                    drivers or chauffeur arrangements.{" "}
+                    intoxicated guests and encourage designated drivers.{" "}
                     <strong className="text-ink">
                       Do not drink and drive.
                     </strong>
@@ -141,7 +141,7 @@ export function LegalModals({
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer rounded-full bg-accent px-5 py-2 text-xs font-semibold text-accent-ink hover:bg-accent-2 transition-colors"
+                className="cursor-pointer rounded-lg bg-accent px-5 py-2.5 text-xs font-semibold text-accent-ink hover:bg-accent-2 transition-colors"
               >
                 Close
               </button>

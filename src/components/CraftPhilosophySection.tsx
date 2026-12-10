@@ -2,12 +2,11 @@
 
 import React, { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Flame, Snowflake, Droplets } from "lucide-react";
+import { Droplets, Flame, Snowflake } from "lucide-react";
 
 const RITUALS = [
   {
     id: "smoke",
-    step: "01",
     title: "Table-Side Smoked Aromatics",
     subtitle: "Rosemary, cinnamon bark & applewood torched to order",
     description:
@@ -18,7 +17,6 @@ const RITUALS = [
   },
   {
     id: "ice",
-    step: "02",
     title: "Directional Crystal Ice",
     subtitle: "Hand-carved 2-inch cubes & custom brass monograms",
     description:
@@ -29,7 +27,6 @@ const RITUALS = [
   },
   {
     id: "zero-proof",
-    step: "03",
     title: "Distilled Zero-Proof Botanicals",
     subtitle: "Non-alcoholic hydrosols crafted with equal theatre",
     description:
@@ -48,20 +45,15 @@ export function CraftPhilosophySection() {
   return (
     <section
       id="craft"
-      className="py-16 sm:py-24 px-4 sm:px-6 border-t border-rule"
+      className="py-16 sm:py-24 px-4 sm:px-6 bg-emerald text-emerald-ink"
     >
       <div className="mx-auto max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
         <div className="lg:col-span-5 space-y-6">
-          <div>
-            <p className="text-xs text-accent font-medium mb-2">
-              Bar Craft &amp; Theatre
-            </p>
-            <h2 className="font-display text-3xl sm:text-5xl text-ink">
-              Three rituals behind every pour.
-            </h2>
-          </div>
+          <h2 className="font-display text-3xl sm:text-5xl text-emerald-ink">
+            Three rituals behind every pour
+          </h2>
 
-          <div className="space-y-2.5">
+          <div className="space-y-3">
             {RITUALS.map((ritual, idx) => {
               const active = idx === activeIdx;
               const ItemIcon = ritual.icon;
@@ -72,25 +64,25 @@ export function CraftPhilosophySection() {
                   onClick={() => setActiveIdx(idx)}
                   className={`w-full cursor-pointer text-left rounded-xl border p-4 transition-colors flex items-start gap-3.5 ${
                     active
-                      ? "border-accent bg-paper-3"
-                      : "border-rule bg-paper-2 hover:border-ink-2/40"
+                      ? "border-accent bg-emerald-ink/10"
+                      : "border-emerald-ink/15 bg-transparent hover:border-emerald-ink/35"
                   }`}
                 >
                   <span
                     className={`rounded-lg p-2 shrink-0 ${
                       active
                         ? "bg-accent text-accent-ink"
-                        : "bg-paper text-accent border border-rule"
+                        : "bg-emerald-ink/10 text-emerald-ink"
                     }`}
                   >
                     <ItemIcon className="w-4 h-4" />
                   </span>
                   <div>
-                    <p className="text-xs text-muted">
-                      {ritual.step} · {ritual.detailValue}
-                    </p>
-                    <p className="font-display text-lg text-ink mt-0.5">
+                    <p className="font-display text-lg text-emerald-ink">
                       {ritual.title}
+                    </p>
+                    <p className="text-xs text-emerald-ink/75 mt-0.5">
+                      {ritual.detailValue}
                     </p>
                   </div>
                 </button>
@@ -100,8 +92,8 @@ export function CraftPhilosophySection() {
         </div>
 
         <div className="lg:col-span-7">
-          <div className="relative rounded-[18px] border border-rule bg-paper-2 grained overflow-hidden shadow-[var(--shadow-card)] grid grid-cols-1 sm:grid-cols-12">
-            <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-paper">
+          <div className="rounded-xl border border-emerald-ink/15 bg-paper-2 text-ink overflow-hidden grid grid-cols-1 sm:grid-cols-12">
+            <div className="sm:col-span-5 aspect-[4/3] sm:aspect-auto bg-paper-3">
               <img
                 src="/images/cocktail-smoked-amber.jpg"
                 alt="Hand-carved crystal ice cube in smoked cocktail glass"
@@ -113,21 +105,19 @@ export function CraftPhilosophySection() {
               <AnimatePresence mode="wait">
                 <motion.div
                   key={current.id}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.28 }}
+                  initial={{ opacity: 0, clipPath: "inset(0 0 12% 0)" }}
+                  animate={{ opacity: 1, clipPath: "inset(0 0 0% 0)" }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
                 >
-                  <div className="inline-flex items-center gap-2 rounded-full border border-rule bg-paper px-3 py-1 text-xs text-accent">
+                  <span className="inline-flex items-center gap-1.5 rounded-md bg-paper-3 px-2.5 py-1 text-xs font-semibold text-accent">
                     <Icon className="w-3.5 h-3.5" />
-                    Ritual {current.step}
-                  </div>
+                    House Craft
+                  </span>
                   <h3 className="font-display text-2xl sm:text-3xl text-ink mt-4">
                     {current.title}
                   </h3>
-                  <p className="text-xs italic text-muted mt-1">
-                    {current.subtitle}
-                  </p>
+                  <p className="text-xs text-muted mt-1">{current.subtitle}</p>
                   <p className="mt-4 text-sm text-ink-2 leading-relaxed">
                     {current.description}
                   </p>
@@ -136,7 +126,7 @@ export function CraftPhilosophySection() {
 
               <div className="mt-8 pt-4 border-t border-rule flex items-center justify-between text-xs">
                 <span className="text-muted">{current.detailLabel}</span>
-                <span className="text-accent font-medium">
+                <span className="text-ink font-semibold">
                   {current.detailValue}
                 </span>
               </div>

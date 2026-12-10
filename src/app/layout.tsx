@@ -1,26 +1,26 @@
 import type { Metadata } from "next";
-import { Instrument_Sans, Young_Serif } from "next/font/google";
+import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const youngSerif = Young_Serif({
-  weight: "400",
+const fraunces = Fraunces({
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-young-serif",
+  variable: "--font-fraunces",
   display: "swap",
 });
 
-const instrumentSans = Instrument_Sans({
+const jakarta = Plus_Jakarta_Sans({
   weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
   subsets: ["latin"],
-  variable: "--font-instrument-sans",
+  variable: "--font-jakarta",
   display: "swap",
 });
 
 export const metadata: Metadata = {
   title: "Velvet & Bitters — Bespoke Cocktail Atelier & Mobile Bar",
   description:
-    "Luxury mobile cocktail bar, smoked craft mixology, and bespoke event bartending across India. Instant quote builder & WhatsApp concierge.",
+    "Craft mobile cocktail bars, smoked botanicals, and event mixology tailored for weddings, private soirées, and celebrations across India.",
 };
 
 export default function RootLayout({
@@ -31,9 +31,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${youngSerif.variable} ${instrumentSans.variable} h-full antialiased`}
+      className={`${fraunces.variable} ${jakarta.variable} h-full antialiased`}
     >
-      <body className="min-h-full bg-paper text-ink selection:bg-accent selection:text-accent-ink">
+      <body className="min-h-full bg-paper text-ink">
         {children}
       </body>
     </html>
