@@ -406,7 +406,7 @@ export function AdminDashboard({
                   type="password"
                   required
                   autoFocus
-                  placeholder="Enter PIN (default: 2026)"
+                  placeholder="Enter admin PIN"
                   value={pinInput}
                   onChange={(e) => setPinInput(e.target.value)}
                   className="w-full rounded-lg bg-paper border border-rule pl-10 pr-4 py-2.5 text-sm text-ink focus:border-accent"
@@ -1170,7 +1170,7 @@ export function AdminDashboard({
 
             <div className="border-t border-rule pt-4">
               <label className="block text-xs font-medium text-ink-2 mb-1">
-                Rotate Admin PIN (Optional, min 4 characters)
+                Rotate Admin PIN (Optional, 6+ characters)
               </label>
               <input
                 type="password"

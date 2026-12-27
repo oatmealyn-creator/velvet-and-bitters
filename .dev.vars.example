@@ -1,0 +1,2 @@
+# Copy to .dev.vars for local `wrangler pages dev` (never commit .dev.vars).
+ADMIN_SESSION_SECRET=replace-with-a-long-random-string

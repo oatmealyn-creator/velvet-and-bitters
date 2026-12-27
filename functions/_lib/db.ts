@@ -317,11 +317,9 @@ export async function updateSettings(
       .prepare(sql)
       .bind("hero_announcement", updates.hero_announcement)
       .run();
-  if (updates.new_admin_pin && updates.new_admin_pin.trim().length >= 4)
-    await db
-      .prepare(sql)
-      .bind("admin_pin", updates.new_admin_pin.trim())
-      .run();
+  const newPin = updates.new_admin_pin?.trim();
+  if (newPin && newPin.length >= 6 && newPin.length <= 128)
+    await db.prepare(sql).bind("admin_pin", newPin).run();
 
   return getSettings(db);
 }
@@ -333,6 +331,21 @@ export async function verifyAdminPin(
   const row = await db
     .prepare("SELECT value FROM settings WHERE key = 'admin_pin'")
     .first<{ value: string }>();
-  const expected = row?.value || "2026";
-  return pin.trim() === expected;
+  const expected = (row?.value || "").trim();
+  const given = pin.trim();
+  // No default PIN: admin login stays locked until a PIN is explicitly set.
+  if (!expected || !given) return false;
+
+  // Hash both sides and compare in constant time so neither length nor
+  // prefix of the stored PIN leaks through timing.
+  const enc = new TextEncoder();
+  const [givenDigest, expectedDigest] = await Promise.all([
+    crypto.subtle.digest("SHA-256", enc.encode(given)),
+    crypto.subtle.digest("SHA-256", enc.encode(expected)),
+  ]);
+  const a = new Uint8Array(givenDigest);
+  const b = new Uint8Array(expectedDigest);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
 }

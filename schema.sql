@@ -97,5 +97,10 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
   ('whatsapp_number', '917306983080'),
   ('display_phone', '+91 73069 83080'),
   ('min_age_default', '21'),
-  ('hero_announcement', '2026–2027 Private Soirées, Weddings & Corporate Bars · Now Booking'),
-  ('admin_pin', '2026');
+  ('hero_announcement', '2026–2027 Private Soirées, Weddings & Corporate Bars · Now Booking');
+
+-- The admin PIN is intentionally NOT seeded here. There is no default PIN.
+-- Set one before the first admin login:
+--   INSERT INTO settings (key, value) VALUES ('admin_pin', 'your-strong-pin')
+--   ON CONFLICT(key) DO UPDATE SET value = excluded.value;
+-- See the README ("Deploy your own", step 3).
